@@ -1,0 +1,25 @@
+---
+import MainLayout from '../../layouts/MainLayout.astro';
+import { SITE, withBase } from '../../utils/site';
+---
+<MainLayout title="Contact PsycheToons" description="Get in touch with PsycheToons about editorial feedback, corrections, suggestions and collaboration." activeSlug="contact" canonicalPath="/contact/">
+  <section class="listing-head">
+    <div class="container">
+      <div class="breadcrumbs"><a href={withBase('/')}>Home</a> / Contact</div>
+      <h1>Contact PsycheToons</h1>
+      <p>Questions, feedback and thoughtful suggestions are welcome.</p>
+    </div>
+  </section>
+  <section class="container simple-page-content">
+    <div class="simple-page-copy">
+      <h2>We would like to hear from you.</h2>
+      <p>For editorial feedback, corrections, topic suggestions or collaboration enquiries, use the contact details below.</p>
+      {SITE.contactEmail ? (
+        <p class="contact-email-line"><strong>Email:</strong> <a href={`mailto:${SITE.contactEmail}`}>{SITE.contactEmail}</a></p>
+      ) : (
+        <p>Our email address will be published here once it has been added to the site settings. In the meantime, please check back for updates.</p>
+      )}
+      <p>When reporting an issue with an article, please include its title and the relevant section so that we can identify it quickly.</p>
+    </div>
+  </section>
+</MainLayout>

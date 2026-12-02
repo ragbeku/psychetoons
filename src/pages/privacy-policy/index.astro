@@ -1,0 +1,31 @@
+---
+import MainLayout from '../../layouts/MainLayout.astro';
+import { withBase } from '../../utils/site';
+---
+<MainLayout title="Privacy Policy" description="Read the PsycheToons privacy policy and learn how this static publication handles visitor information." activeSlug="privacy" canonicalPath="/privacy-policy/">
+  <section class="listing-head">
+    <div class="container">
+      <div class="breadcrumbs"><a href={withBase('/')}>Home</a> / Privacy Policy</div>
+      <h1>Privacy Policy</h1>
+      <p>How PsycheToons handles information when you visit this website.</p>
+    </div>
+  </section>
+  <section class="container simple-page-content">
+    <div class="simple-page-copy">
+      <p><strong>Last updated: 2 December 2026</strong></p>
+      <h2>About this website</h2>
+      <p>PsycheToons is published as a static website. You can read articles without creating an account, signing in or submitting personal information.</p>
+      <h2>Information collected by hosting services</h2>
+      <p>The website is intended to be hosted on GitHub Pages. As with most web hosting services, the hosting provider may process technical information such as IP addresses, browser details and request logs to deliver, protect and maintain the service. Those services apply their own privacy terms and policies.</p>
+      <h2>Cookies, analytics and advertising</h2>
+      <p>This version of PsycheToons does not include its own analytics, advertising trackers or account system. These features may be added later. If they are introduced, this policy should be updated to explain what information is collected and how it is used.</p>
+      <h2>RSS feeds</h2>
+      <p>You may follow the public RSS feed using your preferred feed reader. Subscribing through a feed reader does not create an email subscriber record on this website. The feed reader provider will handle any information associated with your account.</p>
+      <h2>External links</h2>
+      <p>Articles or pages may link to external websites. PsycheToons does not control the privacy practices of those websites, so please review their policies separately.</p>
+      <h2>Changes to this policy</h2>
+      <p>This policy may be updated as the website develops. The latest revision date will be shown at the top of this page.</p>
+      <p>For privacy questions, please use the details on our <a href={withBase('/contact/')}>Contact page</a>.</p>
+    </div>
+  </section>
+</MainLayout>

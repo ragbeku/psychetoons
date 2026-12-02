@@ -1,0 +1,51 @@
+---
+import { SITE, withBase } from '../utils/site';
+interface Props { activeSlug?: string }
+const { activeSlug = '' } = Astro.props;
+const links = [
+  { label: 'Psychology', slug: 'psychology', href: '/psychology/' },
+  { label: 'News', slug: 'news', href: '/news/' },
+  { label: 'Ideas', slug: 'ideas', href: '/ideas/' },
+  { label: 'About', slug: 'about', href: '/about/' },
+  { label: 'Contact', slug: 'contact', href: '/contact/' },
+];
+---
+<header class="site-header" id="site-header">
+  <div class="container header-inner">
+    <a class="brand-lockup" href={withBase('/')} aria-label={`${SITE.siteName} home`}>
+      <span class="brand-mark" aria-hidden="true">P</span>
+      <span class="brand-copy"><strong>{SITE.siteName}</strong><small>{SITE.tagline}</small></span>
+    </a>
+    <nav class="desktop-nav" aria-label="Main navigation">
+      <a class:list={{ active: activeSlug === 'home' }} href={withBase('/')}>Home</a>
+      {links.map((link) => <a class:list={{ active: activeSlug === link.slug }} href={withBase(link.href)}>{link.label}</a>)}
+    </nav>
+    <form class="header-search" action={withBase('/search/')} method="get" role="search">
+      <label class="visually-hidden" for="site-search">Search articles</label>
+      <input id="site-search" name="q" type="search" placeholder="Search articles" maxlength="100" />
+      <button type="submit" aria-label="Search">⌕</button>
+    </form>
+    <button class="mobile-menu-toggle" type="button" aria-label="Open navigation menu" aria-controls="mobile-drawer" aria-expanded="false" data-menu-open>
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+<div class="drawer-backdrop" data-menu-close></div>
+<aside class="mobile-drawer" id="mobile-drawer" role="dialog" aria-modal="true" aria-label="Mobile navigation" aria-hidden="true" inert>
+  <div class="drawer-head">
+    <a class="brand-lockup" href={withBase('/')}>
+      <span class="brand-mark" aria-hidden="true">P</span>
+      <span class="brand-copy"><strong>{SITE.siteName}</strong><small>{SITE.tagline}</small></span>
+    </a>
+    <button class="drawer-close" type="button" aria-label="Close navigation menu" data-menu-close>×</button>
+  </div>
+  <form class="drawer-search" action={withBase('/search/')} method="get" role="search">
+    <input name="q" type="search" placeholder="Search articles" aria-label="Search articles" />
+    <button type="submit">Search</button>
+  </form>
+  <nav class="drawer-links" aria-label="Mobile main navigation">
+    <a href={withBase('/')}>Home</a>
+    {links.map((link) => <a href={withBase(link.href)}>{link.label}</a>)}
+  </nav>
+  <div class="drawer-note">Psychology, made meaningful.</div>
+</aside>

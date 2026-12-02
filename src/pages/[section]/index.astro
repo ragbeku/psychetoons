@@ -1,0 +1,67 @@
+---
+import { getCollection } from 'astro:content';
+import MainLayout from '../../layouts/MainLayout.astro';
+import ArticleCard from '../../components/ArticleCard.astro';
+import { withBase } from '../../utils/site';
+
+const sections = {
+  psychology: {
+    title: 'Psychology',
+    description: 'Explore behaviour, emotions, relationships, learning and the human mind through clear, thoughtful writing.',
+    heading: 'Psychology articles',
+  },
+  news: {
+    title: 'News',
+    description: 'Read timely news, explainers and perspectives on science, culture, technology, education and other developments.',
+    heading: 'Latest news and explainers',
+  },
+  ideas: {
+    title: 'Ideas',
+    description: 'Thoughtful writing on useful ideas, culture, technology, learning and everyday life.',
+    heading: 'Ideas and perspectives',
+  },
+} as const;
+
+export function getStaticPaths() {
+  return Object.entries(sections).map(([section, content]) => ({ params: { section }, props: { section, content } }));
+}
+
+const { section, content } = Astro.props as { section: keyof typeof sections; content: typeof sections[keyof typeof sections] };
+const articles = (await getCollection('articles', ({ data }) => !data.draft && data.section === section))
+  .sort((a, b) => b.data.date.getTime() - a.data.date.getTime());
+---
+<MainLayout title={content.title} description={content.description} activeSlug={section} canonicalPath={`/${section}/`}>
+  <section class="listing-head">
+    <div class="container">
+      <div class="breadcrumbs"><a href={withBase('/')}>Home</a> / {content.title}</div>
+      <h1>{content.title}</h1>
+      <p>{content.description}</p>
+    </div>
+  </section>
+  <section class="container listing-layout">
+    <div>
+      <div class="section-heading">
+        <div><h2>{content.heading}</h2><p>{articles.length} published {articles.length === 1 ? 'story' : 'stories'}</p></div>
+      </div>
+      {articles.length > 0
+        ? <div class="listing-results">{articles.map((post) => <ArticleCard post={post} />)}</div>
+        : <div class="empty-state"><h2>New stories are on the way.</h2><p>Published articles in this section will appear here automatically.</p></div>}
+    </div>
+    <aside class="sidebar">
+      <section class="sidebar-card sidebar-yellow">
+        <h2>Stay curious.</h2>
+        <p>Follow the PsycheToons RSS feed to keep up with new articles.</p>
+        <a class="button button-primary" href={withBase('/feed.xml')}>Follow the RSS feed</a>
+      </section>
+      <section class="sidebar-card">
+        <h2>Explore</h2>
+        <ul class="sidebar-list">
+          <li><a href={withBase('/psychology/')}>Psychology</a></li>
+          <li><a href={withBase('/news/')}>News and explainers</a></li>
+          <li><a href={withBase('/ideas/')}>Ideas and perspectives</a></li>
+          <li><a href={withBase('/search/')}>Search all content</a></li>
+        </ul>
+      </section>
+    </aside>
+  </section>
+</MainLayout>
