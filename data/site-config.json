@@ -1,0 +1,10 @@
+{
+  "name": "PsycheToons",
+  "tagline": "Psychology, made meaningful.",
+  "siteUrl": "https://psychetoons.com",
+  "language": "en-GH",
+  "description": "PsycheToons explores psychology, the mind, emotions and human behaviour through clear, research-informed articles. Discover how people think, feel and act, and make sense of the ideas that shape everyday life.",
+  "advertising": {
+    "enabled": false
+  }
+}

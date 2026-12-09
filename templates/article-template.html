@@ -1,0 +1,65 @@
+<!doctype html>
+<!--
+PSYCHETOONS ARTICLE TEMPLATE
+1. Copy this file to articles/your-article-slug.html.
+2. Replace each bracketed article-body placeholder with your final text and headings.
+3. Add the article details to data/articles.json (title, slug, summary, dates, author, image and tags).
+4. Run: python tools/build_static.py
+   The build script calculates and inserts the article reading time, then updates the homepage,
+   Psychology archive, RSS feed and sitemap.
+5. Upload the article HTML, its image, updated data/articles.json, index.html,
+   psychology/index.html, feed.xml and sitemap.xml together.
+-->
+<html lang="en-GH"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#ffffff">
+<!-- AUTO_SEO_START -->
+<title>Article title | PsycheToons</title><meta name="description" content="Article summary."><meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1"><meta name="referrer" content="strict-origin-when-cross-origin">
+<link rel="canonical" href="https://psychetoons.com/articles/example.html">
+<meta property="og:type" content="article"><meta property="og:site_name" content="PsycheToons"><meta property="og:title" content="Article title | PsycheToons"><meta property="og:description" content="Article summary."><meta property="og:url" content="https://psychetoons.com/articles/example.html"><meta property="og:image" content="https://psychetoons.com/assets/images/psychetoons-social.jpg"><meta property="og:image:secure_url" content="https://psychetoons.com/assets/images/psychetoons-social.jpg"><meta property="og:image:alt" content="Article cover image"><meta property="og:locale" content="en_GH"><meta property="article:published_time" content="2026-01-01T00:00:00+00:00"><meta property="article:modified_time" content="2026-01-01T00:00:00+00:00">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Article title | PsycheToons"><meta name="twitter:description" content="Article summary."><meta name="twitter:url" content="https://psychetoons.com/articles/example.html"><meta name="twitter:image" content="https://psychetoons.com/assets/images/psychetoons-social.jpg"><meta name="twitter:image:alt" content="Article cover image">
+<link rel="alternate" type="application/rss+xml" title="PsycheToons RSS Feed" href="../feed.xml">
+<!-- AUTO_SEO_END -->
+<link rel="icon" type="image/svg+xml" href="../assets/images/psychetoons-mark.svg"><link rel="stylesheet" href="../assets/css/site.css">
+<!-- AUTO_SCHEMA_START -->
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Article title"}</script>
+<!-- AUTO_SCHEMA_END -->
+</head><body class="psychetoons-site" data-site-root="..">
+<a class="skip-link" href="#main-content">Skip to content</a>
+<header class="site-header" id="site-header"><div class="container header-inner">
+  <a class="brand-lockup" href="/" aria-label="PsycheToons home"><span class="brand-mark" aria-hidden="true">P</span><span class="brand-copy"><strong>PsycheToons</strong><small>Psychology, made meaningful.</small></span></a>
+  <nav class="desktop-nav" aria-label="Main navigation"><a href="/">Home</a><a href="/psychology/">Psychology</a></nav>
+  <form class="header-search" action="/search/" method="get" role="search"><label class="visually-hidden" for="site-search">Search articles</label><input id="site-search" name="q" type="search" placeholder="Search articles" maxlength="100"><button type="submit" aria-label="Search">⌕</button></form>
+  <button class="mobile-menu-toggle" type="button" aria-label="Open navigation menu" aria-controls="mobile-drawer" aria-expanded="false" data-menu-open><span></span><span></span><span></span></button>
+</div></header>
+<div class="drawer-backdrop" data-menu-close></div>
+<aside class="mobile-drawer" id="mobile-drawer" role="dialog" aria-modal="true" aria-label="Mobile navigation" aria-hidden="true" inert>
+  <div class="drawer-head"><a class="brand-lockup" href="/"><span class="brand-mark">P</span><span class="brand-copy"><strong>PsycheToons</strong><small>Psychology, made meaningful.</small></span></a><button class="drawer-close" type="button" aria-label="Close navigation menu" data-menu-close>×</button></div>
+  <form class="drawer-search" action="/search/" method="get" role="search"><input name="q" type="search" placeholder="Search articles" aria-label="Search articles"><button type="submit">Search</button></form>
+  <nav class="drawer-links" aria-label="Mobile main navigation"><a href="/">Home<span>›</span></a><a href="/psychology/">Psychology<span>›</span></a></nav>
+  <div class="drawer-note">Psychology, made meaningful.</div>
+</aside>
+<main id="main-content">
+<div class="article-reading-progress" data-reading-progress aria-hidden="true"><span></span></div>
+<section class="article-top"><div class="container article-top-inner"><div class="breadcrumbs"><a href="/">Home</a> / <a href="/psychology/">Psychology</a></div>
+<!-- AUTO_ARTICLE_HEADER_START -->
+<div class="article-meta"><span class="article-category">Psychology</span><span class="dot"></span><time>1 Jan 2026</time></div>
+<h1>Article title</h1><p class="article-deck">Article summary.</p>
+<div class="article-byline"><strong>PsycheToons</strong><span>Published 1 Jan 2026</span><span><span data-reading-time>1</span> min read</span></div>
+<!-- AUTO_ARTICLE_HEADER_END -->
+</div><div class="container"><!-- AUTO_ARTICLE_COVER_START --><figure class="article-cover"><img src="../assets/images/psychetoons-social.jpg" alt="Article cover image" fetchpriority="high"></figure><!-- AUTO_ARTICLE_COVER_END --></div></section>
+<section class="container article-layout"><article class="article-content" data-article-content>
+<!-- ARTICLE BODY: Replace the sample paragraphs and headings below with your complete research article. -->
+<p>{{INTRODUCTORY_PARAGRAPH}}</p>
+<h2>{{FIRST_SECTION_HEADING}}</h2>
+<p>{{ARTICLE_PARAGRAPH_1}}</p><p>{{ARTICLE_PARAGRAPH_2}}</p>
+<h2>{{SECOND_SECTION_HEADING}}</h2><p>{{ARTICLE_PARAGRAPH_3}}</p><p>{{ARTICLE_PARAGRAPH_4}}</p>
+<h2>Conclusion</h2><p>{{CONCLUSION}}</p>
+<div class="article-share"><span>Share this article</span><a href="https://www.facebook.com/sharer/sharer.php?u={{CANONICAL_URL_ENCODED}}" target="_blank" rel="noopener noreferrer">Facebook</a><a href="https://wa.me/?text={{SHARE_TEXT_URL_ENCODED}}" target="_blank" rel="noopener noreferrer">WhatsApp</a><a href="https://www.linkedin.com/sharing/share-offsite/?url={{CANONICAL_URL_ENCODED}}" target="_blank" rel="noopener noreferrer">LinkedIn</a></div>
+</article><aside class="article-side"><section class="sidebar-card sidebar-yellow"><h2>Explore psychology</h2><p>Discover more articles about the mind and human behaviour.</p><a class="text-link" href="/psychology/">Browse all articles</a></section><section class="sidebar-card"><h2>Search PsycheToons</h2><p>Find articles by topic or keyword.</p><a class="text-link" href="/search/">Search articles</a></section></aside></section>
+</main>
+<footer class="site-footer"><div class="container footer-main">
+  <div class="footer-brand-block"><a class="brand-lockup footer-brand" href="/"><span class="brand-mark">P</span><span class="brand-copy"><strong>PsycheToons</strong><small>Psychology, made meaningful.</small></span></a><p>PsycheToons explores psychology, the mind, emotions and human behaviour through clear, research-informed articles. Discover how people think, feel and act, and make sense of the ideas that shape everyday life.</p></div>
+  <nav class="footer-column" aria-label="Footer navigation"><h2>Explore</h2><a href="/psychology/">Psychology</a><a href="/search/">Search articles</a><a href="/feed.xml">RSS feed</a></nav>
+</div><div class="footer-bottom"><div class="container footer-bottom-inner"><span>© <span data-current-year>2026</span> PsycheToons. All rights reserved.</span><span>Curiosity. Clarity. Perspective.</span></div></div></footer>
+<script src="../assets/js/site.js" defer></script>
+</body></html>

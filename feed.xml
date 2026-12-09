@@ -1,0 +1,12 @@
+<?xml version='1.0' encoding='utf-8'?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>PsycheToons</title>
+    <link>https://psychetoons.com/</link>
+    <description>PsycheToons explores psychology, the mind, emotions and human behaviour through clear, research-informed articles. Discover how people think, feel and act, and make sense of the ideas that shape everyday life.</description>
+    <language>en-GH</language>
+    <lastBuildDate>Wed, 09 Dec 2026 12:53:54 +0000</lastBuildDate>
+    <atom:link href="https://psychetoons.com/feed.xml" rel="self" type="application/rss+xml" />
+    <generator>PsycheToons Static Publisher</generator>
+  </channel>
+</rss>
